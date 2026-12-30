@@ -13,7 +13,10 @@ function compareAsc(dateLeft: Date, dateRight: Date): number {
 }
 
 function isLastDayOfMonth(date: Date): boolean {
-  return date.getDate() === new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  const lastDay = new Date(0);
+  lastDay.setFullYear(date.getFullYear(), date.getMonth() + 1, 0);
+  lastDay.setHours(0, 0, 0, 0);
+  return date.getDate() === lastDay.getDate();
 }
 
 /**

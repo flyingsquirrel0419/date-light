@@ -328,3 +328,40 @@ describe("format — all tokens", () => {
     }
   });
 });
+
+describe("format single-quoted literal escaping", () => {
+  const sample = new Date(2026, 5, 30, 14, 30, 0);
+
+  it("preserves literal text inside single quotes without replacing tokens", () => {
+    expect(format(sample, "yyyy-MM-dd'T'HH:mm:ss")).toBe("2026-06-30T14:30:00");
+    expect(format(sample, "MMMM d 'at' h:mm a")).toBe("June 30 at 2:30 PM");
+    expect(format(sample, "HH'h'mm")).toBe("14h30");
+    expect(format(sample, "'Today is' EEEE")).toBe("Today is Tuesday");
+  });
+
+  it("handles escaped single quotes inside and outside quoted literals", () => {
+    expect(format(sample, "h 'o''clock' a")).toBe("2 o'clock PM");
+    expect(format(sample, "yyyy''MM")).toBe("2026'06");
+  });
+});
+
+describe("quoted pattern round-trip compatibility", () => {
+  const sample = new Date(2026, 5, 30, 14, 30, 5);
+  it.each([
+    ["yyyy-MM-dd'T'HH:mm:ss", "2026-06-30T14:30:05"],
+    ["yyyy-MM-dd HH:mm:ss''''", "2026-06-30 14:30:05''"],
+    ["yyyy-MM-dd HH:mm:ss'yyyy", "2026-06-30 14:30:05yyyy"],
+    ["yyyy-MM-dd HH:mm:ss 'o''clock'", "2026-06-30 14:30:05 o'clock"],
+    ["yyyy-MM-dd HH:mm:ss'foo''", "2026-06-30 14:30:05foo'"],
+    ["yyyy-MM-dd HH:mm:ss", "2026-06-30 14:30:05"],
+  ])("round-trips %s", (pattern, expected) => {
+    expect(format(sample, pattern)).toBe(expected);
+    expect(parse(expected, pattern)).toEqual(sample);
+  });
+
+  it("rejects missing quoted literal contents and trailing input", () => {
+    const pattern = "yyyy-MM-dd'T'HH:mm:ss";
+    expect(() => parse("2026-06-30 14:30:05", pattern)).toThrow(RangeError);
+    expect(() => parse("2026-06-30T14:30:05Z", pattern)).toThrow(RangeError);
+  });
+});

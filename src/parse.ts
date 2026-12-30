@@ -1,3 +1,5 @@
+import { readQuotedLiteral } from "./quotedLiteral";
+
 /**
  * Parse an ISO 8601 date string into a Date object.
  *
@@ -311,6 +313,12 @@ function compileParsePattern(pattern: string): ParsePart[] {
   let index = 0;
 
   while (index < pattern.length) {
+    if (pattern[index] === "'") {
+      const [literal, nextIndex] = readQuotedLiteral(pattern, index);
+      for (let i = 0; i < literal.length; i++) parts.push(literal[i]);
+      index = nextIndex;
+      continue;
+    }
     const token = getParseTokenCode(pattern, index);
     if (token !== -1) {
       parts.push(token);
@@ -388,6 +396,7 @@ function parseCompiled(dateStr: string, parts: ParsePart[]): Date {
  * Parse a date string according to a pattern.
  *
  * Supported tokens: yyyy, MM, dd, HH, mm, ss, SSS
+ * Single-quoted text is literal, and two consecutive apostrophes match one apostrophe.
  * All other characters in the pattern must match literally.
  *
  * @param dateStr - Date string to parse
