@@ -35,6 +35,10 @@ Library artifacts are written to `dist/`. Site artifacts are written to `dist-do
 
 ## Release Checks
 
+The version shown by the docs site is the source build's package version, not a statement that npm has published it. Install commands still resolve the published npm release.
+
+Before tagging, finalize the Unreleased changelog for the version actually shipped, confirm all intended fixes are merged, and verify that the package version matches the tag.
+
 Before publishing, CI runs:
 
 ```bash

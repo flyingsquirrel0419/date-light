@@ -1,3 +1,4 @@
+import { version } from "../package.json";
 import * as dateLight from "../src";
 
 import "./styles.css";
@@ -235,7 +236,8 @@ function renderLanding(): string {
             <h1 id="hero-title">The date toolkit you actually ship</h1>
             <p>
               39 fully typed date utilities for TypeScript teams. Format, parse, compare,
-              add, subtract, and snap date ranges in about 3.11KB minzipped.
+              add, subtract, and snap date ranges in just a few KB minzipped.
+              <br /><small>Source build v${version} · <a href="https://www.npmjs.com/package/date-light">Published package</a></small>
             </p>
             <div class="hero-actions">
               <a class="primary-button" href="${appPath("/docs")}" data-link>Get Started</a>
@@ -335,6 +337,7 @@ function renderDocs(): string {
 
           <section id="getting-started">
             <h2>Getting Started</h2>
+            <p>These docs show source build v${version}. Install commands fetch the published npm release; check the <a href="https://github.com/flyingsquirrel0419/date-light/blob/main/CHANGELOG.md">changelog</a> for release status.</p>
             <p>Install the package and import named utilities. The library is side-effect free.</p>
             <pre><code>npm install date-light</code></pre>
             <pre><code>import { format, addDays, differenceInDays } from "date-light";

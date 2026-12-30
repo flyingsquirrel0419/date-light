@@ -13,7 +13,7 @@
 
 **The date helpers you actually ship. Nothing else.**
 
-39 fully typed date utilities in **~3.11 KB minzipped**. Zero dependencies. Immutable by default.
+39 fully typed date utilities in **a few KB minzipped**. Zero dependencies. Immutable by default.
 
 [Install](#install) · [Why date-light?](#why-date-light) · [Docs](docs/README.md) · [API](docs/api.md)
 
@@ -27,7 +27,7 @@ Most apps only need a small, predictable slice of date-fns: format a date, parse
 
 date-light keeps that slice tiny:
 
-- **3.11 KB minzipped** for 39 common utilities
+- **A few KB minzipped** for 39 common utilities
 - **Zero runtime dependencies**
 - **TypeScript-first** with generated declarations
 - **Immutable functions** that never mutate input dates
@@ -94,6 +94,8 @@ That is the point. For those jobs, use `Intl`, Temporal, Luxon, or date-fns dire
 
 ## Size
 
+Historical measurements for date-light v0.1.4 (not a benchmark of the next release):
+
 | Library                 | minzipped   | Note                               |
 | ----------------------- | ----------- | ---------------------------------- |
 | **date-light**          | **3.11 KB** | 39 functions, fully tree-shakeable |
@@ -101,7 +103,7 @@ That is the point. For those jobs, use `Intl`, Temporal, Luxon, or date-fns dire
 | date-fns (20 functions) | 18.34 KB    | Same common-operation comparison   |
 | date-fns (full)         | 261.3 KB    | Full package                       |
 
-date-light (39 functions) is **5.9x smaller** than importing 20 comparable date-fns functions and remains close to dayjs core size while covering a broader utility surface.
+In this v0.1.4 comparison, date-light (39 functions) was **5.9x smaller** than importing 20 comparable date-fns functions and remains close to dayjs core size while covering a broader utility surface.
 
 ## Documentation
 
