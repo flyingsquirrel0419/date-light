@@ -124,3 +124,23 @@ describe("years 0-99 preservation in startOfYear / endOfYear", () => {
     expect(end.getDate()).toBe(31);
   });
 });
+
+describe("endOfYear historical timezone gap", () => {
+  it("does not carry the input time across Singapore's 1981 year boundary", () => {
+    const oldTimezone = process.env.TZ;
+    try {
+      process.env.TZ = "Asia/Singapore";
+      const late = new Date(1981, 5, 15, 23, 30);
+      const midday = new Date(1981, 5, 15, 12);
+      expect(late.getTimezoneOffset()).toBe(-450);
+      // Preserve the original constructor's compatible gap disambiguation.
+      const expected = new Date(1981, 11, 31, 23, 59, 59, 999);
+      expect(expected.getTimezoneOffset()).toBe(-480);
+      expect(endOfYear(late)).toEqual(expected);
+      expect(endOfYear(midday)).toEqual(expected);
+    } finally {
+      if (oldTimezone === undefined) delete process.env.TZ;
+      else process.env.TZ = oldTimezone;
+    }
+  });
+});

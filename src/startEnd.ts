@@ -113,8 +113,15 @@ export function startOfYear(date: Date): Date {
  * @returns A new Date set to December 31 at 23:59:59.999
  */
 export function endOfYear(date: Date): Date {
+  const year = date.getFullYear();
+  // Set the complete target local timestamp together to preserve gap handling
+  // independently of the input time.
+  if (year < 0 || year >= 100 || Number.isNaN(year)) {
+    return new Date(year, 11, 31, 23, 59, 59, 999);
+  }
+  // The multi-argument Date constructor remaps years 0–99 to 1900–1999.
   const result = new Date(date);
-  result.setMonth(11, 31);
   result.setHours(23, 59, 59, 999);
+  result.setFullYear(year, 11, 31);
   return result;
 }
