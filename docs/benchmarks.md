@@ -1,6 +1,6 @@
 # Benchmarks
 
-These are historical v0.1.4 measurements from Vitest on Node.js 24, not results for the next release. Values are nanoseconds per operation, lower is faster.
+These historical timing results from Vitest on Node.js 24 predate the v0.1.4 optimizations. They are not measurements of the current version. Values are nanoseconds per operation, lower is faster.
 
 ## vs date-fns v4
 
@@ -32,6 +32,8 @@ These are historical v0.1.4 measurements from Vitest on Node.js 24, not results 
 | `startOfDay`       | 47 ns      | 349 ns   | 7.4x faster  |
 
 ## Bundle Size
+
+Historical v0.1.4 size comparison, not a measurement of the next release:
 
 | Library                 | minzipped | Note                             |
 | ----------------------- | --------- | -------------------------------- |

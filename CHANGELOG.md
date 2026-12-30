@@ -15,7 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The website identifies the version of its source build separately from the published npm package.
-- Labelled existing size and performance comparisons as historical v0.1.4 measurements.
+- Labelled existing size and performance comparisons as historical (timings predate the v0.1.4 optimizations; bundle size is from v0.1.4).
+
+### CI
+
+- Preserve test and coverage failures in CI, run development tooling on supported Node 20/22 versions, and smoke-test package entrypoints on Node 18.
 
 ### Planned fixes (pending PR review)
 

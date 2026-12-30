@@ -17,7 +17,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        node-version: [18, 20, 22]
+        node-version: [20, 22]
 
     steps:
       - uses: actions/checkout@v4
@@ -31,10 +31,12 @@ jobs:
 
       - name: Run tests
         id: tests
+        shell: bash
         run: npx vitest run 2>&1 | tee test-output.txt
 
       - name: Coverage
         id: coverage
+        shell: bash
         run: npx vitest run --coverage 2>&1 | tee coverage-output.txt
         if: matrix.node-version == 22
 
@@ -60,7 +62,7 @@ jobs:
             echo "- **Tests:** Failed" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo '```' >> $GITHUB_STEP_SUMMARY
-            cat test-output.txt >> $GITHUB_STEP_SUMMARY
+            if [ -f test-output.txt ]; then cat test-output.txt >> $GITHUB_STEP_SUMMARY; fi
             echo '```' >> $GITHUB_STEP_SUMMARY
           fi
 
@@ -70,17 +72,36 @@ jobs:
             echo "### Coverage" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo '```' >> $GITHUB_STEP_SUMMARY
-            grep -A 20 "% Stmts" coverage-output.txt >> $GITHUB_STEP_SUMMARY || true
+            if [ -f coverage-output.txt ]; then grep -A 20 "% Stmts" coverage-output.txt >> $GITHUB_STEP_SUMMARY || true; fi
             echo '```' >> $GITHUB_STEP_SUMMARY
           fi
 
-          if [ "$TEST_RESULT" != "success" ]; then
+          if [ "$TEST_RESULT" != "success" ] || { [ "${{ matrix.node-version }}" = "22" ] && [ "${{ steps.coverage.outcome }}" != "success" ]; }; then
             exit 1
           fi
 
-  # Consolidated summary across all Node versions
+  # Build with the supported development toolchain, then smoke-test the
+  # published package entrypoints using the minimum supported runtime.
+  runtime-node18:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Verify Node 18 package entrypoints
+        run: node scripts/test-package.cjs
+
   test-summary:
-    needs: test
+    needs: [test, runtime-node18]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -90,6 +111,5 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Node.js | Status |" >> $GITHUB_STEP_SUMMARY
           echo "|---------|--------|" >> $GITHUB_STEP_SUMMARY
-          echo "| 18 | ${{ needs.test.result == 'success' && 'Passed' || 'Failed' }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| 20 | ${{ needs.test.result == 'success' && 'Passed' || 'Failed' }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| 22 | ${{ needs.test.result == 'success' && 'Passed' || 'Failed' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| 20 + 22 unit tests and coverage | ${{ needs.test.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| 18 package runtime smoke | ${{ needs.runtime-node18.result }} |" >> $GITHUB_STEP_SUMMARY

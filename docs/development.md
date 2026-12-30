@@ -2,6 +2,8 @@
 
 ## Setup
 
+Use a current Node.js 20 (20.19+) or 22 (22.12+) release for development and CI. The built dependency-free package retains its Node.js 18 runtime minimum; CI verifies its packed ESM and CommonJS entrypoints separately on Node.js 18.
+
 ```bash
 git clone https://github.com/flyingsquirrel0419/date-light.git
 cd date-light
