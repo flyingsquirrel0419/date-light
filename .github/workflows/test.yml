@@ -83,6 +83,8 @@ jobs:
   # Build with the supported development toolchain, then smoke-test the
   # published package entrypoints using the minimum supported runtime.
   runtime-node18:
+    # Keep the required status-check name stable while testing the runtime only.
+    name: test (18)
     runs-on: ubuntu-latest
     permissions:
       contents: read
