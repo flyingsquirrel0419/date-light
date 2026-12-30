@@ -2,6 +2,8 @@
 
 ## Setup
 
+Use a current Node.js 20 (20.19+) or 22 (22.12+) release for development and CI. The built dependency-free package retains its Node.js 18 runtime minimum; CI verifies its packed ESM and CommonJS entrypoints separately on Node.js 18.
+
 ```bash
 git clone https://github.com/flyingsquirrel0419/date-light.git
 cd date-light
@@ -34,6 +36,10 @@ npm run docs:preview
 Library artifacts are written to `dist/`. Site artifacts are written to `dist-docs/`.
 
 ## Release Checks
+
+The version shown by the docs site is the source build's package version, not a statement that npm has published it. Install commands still resolve the published npm release.
+
+Before tagging, finalize the Unreleased changelog for the version actually shipped, confirm all intended fixes are merged, and verify that the package version matches the tag.
 
 Before publishing, CI runs:
 
