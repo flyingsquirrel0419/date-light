@@ -76,3 +76,25 @@ describe("getWeekOfYear", () => {
     expect(getWeekOfYear(new Date(2026, 0, 4))).toBe(1);
   });
 });
+
+describe("years 0-99 preservation in getDaysInMonth / getWeekOfYear", () => {
+  it("returns 29 days for February of leap year 0000", () => {
+    const y0Feb = new Date(0);
+    y0Feb.setFullYear(0, 1, 1);
+    y0Feb.setHours(0, 0, 0, 0);
+
+    expect(isLeapYear(y0Feb)).toBe(true);
+    expect(getDaysInMonth(y0Feb)).toBe(29);
+  });
+
+  it("computes ISO week of year for years 0-99 without mapping to 1900-1999", () => {
+    // 0050-01-01 was a Saturday (ISO week 52 of year 49); 1950-01-01 was a Sunday (ISO week 52 of 1949).
+    // 0050-01-03 was a Monday (ISO week 1 of year 50), whereas 1950-01-03 was a Tuesday (ISO week 1).
+    // 0004-01-01 was a Thursday (ISO week 1), whereas 1904-01-01 was a Friday (ISO week 53 of 1903).
+    const y4Jan1 = new Date(0);
+    y4Jan1.setFullYear(4, 0, 1);
+    y4Jan1.setHours(0, 0, 0, 0);
+
+    expect(getWeekOfYear(y4Jan1)).toBe(1);
+  });
+});

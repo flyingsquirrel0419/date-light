@@ -100,7 +100,10 @@ export function endOfMonth(date: Date): Date {
  * @returns A new Date set to January 1 at midnight
  */
 export function startOfYear(date: Date): Date {
-  return new Date(date.getFullYear(), 0, 1, 0, 0, 0, 0);
+  const result = new Date(date);
+  result.setMonth(0, 1);
+  result.setHours(0, 0, 0, 0);
+  return result;
 }
 
 /**
@@ -110,5 +113,8 @@ export function startOfYear(date: Date): Date {
  * @returns A new Date set to December 31 at 23:59:59.999
  */
 export function endOfYear(date: Date): Date {
-  return new Date(date.getFullYear(), 11, 31, 23, 59, 59, 999);
+  const result = new Date(date);
+  result.setMonth(11, 31);
+  result.setHours(23, 59, 59, 999);
+  return result;
 }

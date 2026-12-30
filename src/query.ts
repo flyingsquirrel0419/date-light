@@ -62,7 +62,10 @@ export function getDaysInMonth(date: Date): number {
   const year = date.getFullYear();
   const month = date.getMonth();
   // Day 0 of next month = last day of current month
-  return new Date(year, month + 1, 0).getDate();
+  const result = new Date(0);
+  result.setFullYear(year, month + 1, 0);
+  result.setHours(0, 0, 0, 0);
+  return result.getDate();
 }
 
 /**
@@ -78,13 +81,17 @@ export function getDaysInMonth(date: Date): number {
  * getWeekOfYear(new Date(2026, 0, 1)) // 1
  */
 export function getWeekOfYear(date: Date): number {
-  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const d = new Date(0);
+  d.setFullYear(date.getFullYear(), date.getMonth(), date.getDate());
+  d.setHours(0, 0, 0, 0);
   // Set to nearest Thursday (ISO week starts Monday)
   const dayNum = d.getDay(); // 0=Sun ... 6=Sat
   // ISO: Mon=1 ... Sun=7
   const isoDay = dayNum === 0 ? 7 : dayNum;
   d.setDate(d.getDate() + 4 - isoDay);
   // Get the Jan 1 of the year of that Thursday
-  const yearStart = new Date(d.getFullYear(), 0, 1);
+  const yearStart = new Date(0);
+  yearStart.setFullYear(d.getFullYear(), 0, 1);
+  yearStart.setHours(0, 0, 0, 0);
   return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
 }

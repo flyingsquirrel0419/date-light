@@ -66,7 +66,8 @@ type FormatPart = string | number;
 const FORMAT_CACHE_MAX_SIZE = 100;
 const FORMAT_CACHE = new Map<string, FormatPart[]>();
 
-const TOKEN_RE = /(yyyy|MMMM|EEEE|SSS|MMM|EEE|yy|MM|dd|HH|hh|mm|ss|M|d|H|h|m|s|a)/g;
+const TOKEN_RE =
+  /'(?:''|[^'])+'|''|(yyyy|MMMM|EEEE|SSS|MMM|EEE|yy|MM|dd|HH|hh|mm|ss|M|d|H|h|m|s|a)/g;
 
 function pad2(value: number): string {
   return value >= 0 && value < 10 ? "0" + value : String(value);
@@ -158,8 +159,15 @@ function compileFormatPattern(pattern: string): FormatPart[] {
     if (tokenMatch.index > lastIndex) {
       parts.push(pattern.slice(lastIndex, tokenMatch.index));
     }
-    parts.push(toFormatTokenCode(tokenMatch[0]));
-    lastIndex = tokenMatch.index + tokenMatch[0].length;
+    const matched = tokenMatch[0];
+    if (tokenMatch[1] !== undefined) {
+      parts.push(toFormatTokenCode(matched));
+    } else if (matched === "''") {
+      parts.push("'");
+    } else {
+      parts.push(matched.slice(1, -1).replace(/''/g, "'"));
+    }
+    lastIndex = tokenMatch.index + matched.length;
   }
 
   if (lastIndex < pattern.length) {

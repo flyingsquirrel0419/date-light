@@ -107,3 +107,20 @@ describe("endOfYear", () => {
     expect(result.getHours()).toBe(23);
   });
 });
+
+describe("years 0-99 preservation in startOfYear / endOfYear", () => {
+  it("keeps full year 50 instead of mapping to 1950", () => {
+    const y50 = new Date(0);
+    y50.setFullYear(50, 5, 15);
+    y50.setHours(12, 0, 0, 0);
+
+    const start = startOfYear(y50);
+    const end = endOfYear(y50);
+    expect(start.getFullYear()).toBe(50);
+    expect(start.getMonth()).toBe(0);
+    expect(start.getDate()).toBe(1);
+    expect(end.getFullYear()).toBe(50);
+    expect(end.getMonth()).toBe(11);
+    expect(end.getDate()).toBe(31);
+  });
+});
