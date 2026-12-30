@@ -21,9 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Preserve test and coverage failures in CI, run development tooling on supported Node 20/22 versions, and smoke-test package entrypoints on Node 18.
 
-### Planned fixes (pending PR review)
+### Fixed
 
-- [#15](https://github.com/flyingsquirrel0419/date-light/pull/15), contributed by [DBrotkatze](https://github.com/DBrotkatze), addresses quoted date patterns and preservation of years 0–99 in date helpers. The follow-up also addresses formatting/parsing consistency and a calendar boundary regression. These fixes are not included in a published release yet.
+- Support single-quoted literals and doubled apostrophes in date formatting and parsing patterns. Escape a literal apostrophe as `''`; quoted text is now interpreted as a literal rather than including the surrounding quote characters.
+- Preserve years 0–99 in date helpers and retain existing year-boundary behavior across local timezone transitions.
+- Thanks to [DBrotkatze](https://github.com/DBrotkatze) for [#15](https://github.com/flyingsquirrel0419/date-light/pull/15) and the original regression tests.
 
 ## [0.1.4] - 2026-06-21
 
