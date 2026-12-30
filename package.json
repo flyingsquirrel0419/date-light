@@ -1,7 +1,7 @@
 {
   "name": "date-light",
-  "version": "0.1.4",
-  "description": "Zero-dependency, ~3.11KB minzipped, fully typed date utility library — 39 functions covering the 20 most-used date-fns operations",
+  "version": "0.1.5",
+  "description": "Zero-dependency, a few KB minzipped, fully typed date utility library — 39 functions covering the 20 most-used date-fns operations",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -61,15 +61,15 @@
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@vitest/coverage-v8": "^4.1.7",
+    "@vitest/coverage-v8": "^4.1.12",
     "date-fns": "^4.4.0",
     "dayjs": "^1.11.21",
-    "eslint": "^10.4.0",
+    "eslint": "^10.17.0",
     "prettier": "^3.8.3",
     "tsup": "^8.5.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.60.0",
-    "vitest": "^4.1.7"
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^4.1.12"
   },
   "overrides": {
     "esbuild": "^0.28.1"

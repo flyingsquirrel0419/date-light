@@ -1,6 +1,6 @@
 # Benchmarks
 
-Benchmarks are run with Vitest on Node.js 24. Values are nanoseconds per operation, lower is faster.
+These historical timing results from Vitest on Node.js 24 predate the v0.1.4 optimizations. They are not measurements of the current version. Values are nanoseconds per operation, lower is faster.
 
 ## vs date-fns v4
 
@@ -33,6 +33,8 @@ Benchmarks are run with Vitest on Node.js 24. Values are nanoseconds per operati
 
 ## Bundle Size
 
+Historical v0.1.4 size comparison, not a measurement of the next release:
+
 | Library                 | minzipped | Note                             |
 | ----------------------- | --------- | -------------------------------- |
 | date-light              | 3.11 KB   | 39 functions                     |
@@ -40,7 +42,7 @@ Benchmarks are run with Vitest on Node.js 24. Values are nanoseconds per operati
 | date-fns (20 functions) | 18.34 KB  | Same common-operation comparison |
 | date-fns (full)         | 261.3 KB  | Full package                     |
 
-date-light ships 39 functions in 3.11 KB minzipped. The size comparison against importing 20 comparable date-fns functions is 5.9x smaller.
+In these v0.1.4 measurements, date-light shipped 39 functions in 3.11 KB minzipped. This comparison against importing 20 comparable date-fns functions was 5.9x smaller.
 
 ## Run Locally
 

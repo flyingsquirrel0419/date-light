@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased (0.1.5 target)
+
+### Security
+
+- Updated development dependencies and their lockfile, including Vite, Vitest, ESLint's dependency chain, PostCSS, and related transitive packages.
+- Kept the published library free of runtime dependencies.
+
+### Changed
+
+- The website identifies the version of its source build separately from the published npm package.
+- Labelled existing size and performance comparisons as historical (timings predate the v0.1.4 optimizations; bundle size is from v0.1.4).
+
+### CI
+
+- Preserve test and coverage failures in CI, run development tooling on supported Node 20/22 versions, and smoke-test package entrypoints on Node 18.
+
+### Planned fixes (pending PR review)
+
+- [#15](https://github.com/flyingsquirrel0419/date-light/pull/15), contributed by [DBrotkatze](https://github.com/DBrotkatze), addresses quoted date patterns and preservation of years 0–99 in date helpers. The follow-up also addresses formatting/parsing consistency and a calendar boundary regression. These fixes are not included in a published release yet.
+
 ## [0.1.4] - 2026-06-21
 
 ### Changed
