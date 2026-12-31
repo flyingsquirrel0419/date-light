@@ -75,6 +75,19 @@ describe("getWeekOfYear", () => {
     // Jan 4, 2026 is Sunday and belongs to ISO week 1
     expect(getWeekOfYear(new Date(2026, 0, 4))).toBe(1);
   });
+
+  it("keeps the local ISO week when daylight saving ends in Sydney", () => {
+    const oldTimezone = process.env.TZ;
+    try {
+      process.env.TZ = "Australia/Sydney";
+      // The clock goes back on Sunday, April 4. Monday starts week 14.
+      expect(getWeekOfYear(new Date(2021, 3, 4))).toBe(13);
+      expect(getWeekOfYear(new Date(2021, 3, 5))).toBe(14);
+    } finally {
+      if (oldTimezone === undefined) delete process.env.TZ;
+      else process.env.TZ = oldTimezone;
+    }
+  });
 });
 
 describe("years 0-99 preservation in getDaysInMonth / getWeekOfYear", () => {
