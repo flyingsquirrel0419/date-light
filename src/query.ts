@@ -81,17 +81,16 @@ export function getDaysInMonth(date: Date): number {
  * getWeekOfYear(new Date(2026, 0, 1)) // 1
  */
 export function getWeekOfYear(date: Date): number {
+  // Count local calendar days in UTC so offset changes cannot add a partial day.
   const d = new Date(0);
-  d.setFullYear(date.getFullYear(), date.getMonth(), date.getDate());
-  d.setHours(0, 0, 0, 0);
+  d.setUTCFullYear(date.getFullYear(), date.getMonth(), date.getDate());
   // Set to nearest Thursday (ISO week starts Monday)
-  const dayNum = d.getDay(); // 0=Sun ... 6=Sat
+  const dayNum = d.getUTCDay(); // 0=Sun ... 6=Sat
   // ISO: Mon=1 ... Sun=7
   const isoDay = dayNum === 0 ? 7 : dayNum;
-  d.setDate(d.getDate() + 4 - isoDay);
+  d.setUTCDate(d.getUTCDate() + 4 - isoDay);
   // Get the Jan 1 of the year of that Thursday
   const yearStart = new Date(0);
-  yearStart.setFullYear(d.getFullYear(), 0, 1);
-  yearStart.setHours(0, 0, 0, 0);
+  yearStart.setUTCFullYear(d.getUTCFullYear(), 0, 1);
   return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
 }
